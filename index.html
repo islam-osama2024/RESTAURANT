@@ -26,7 +26,7 @@
             <svg class="rest-logo-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect width="64" height="64" rx="14" fill="#b45309"/><path d="M16 42a16 16 0 0 1 32 0z" fill="#fff7ed"/><rect x="13" y="46" width="38" height="4" rx="2" fill="#fff7ed"/><circle cx="32" cy="22" r="3.5" fill="#fff7ed"/></svg>
             <span class="rest-logo-word">Saveur</span>
         </div>
-        <div class="menu-toggle" id="menu-toggle">☰</div>
+        <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-list">☰</button>
         <ul class="nav-list" id="nav-list">
             <li><a href="#home">Home</a></li>
             <li><a href="#about">About</a></li>
@@ -67,7 +67,9 @@
     </section>
 
     <!-- Menu Section -->
-    <div class="item2" id="menu">
+    <section class="rest-menu" id="menu">
+        <h2 class="rest-menu-title">Menu</h2>
+        <div class="item2">
         <div class="item">
             <img src="./images/rigel-food-sec-2-img1-200x200.jpg" alt="Seasoned chicken drumsticks" loading="lazy">
             <h2>CHICKEN DRUMSTICKS</h2>
@@ -92,7 +94,8 @@
             <div class="brdr"></div>
             <p>Objectively product front end action items and high standards in manufactured products..</p>
         </div>
-    </div>
+        </div>
+    </section>
 
     <!-- Gallery Section -->
     <section class="rest-gallery" id="gallery">
@@ -130,11 +133,11 @@
                 <p>FRENCH KITCHEN</p>
             </div>
             <div class="footer-map">
-                <h4>موقعنا</h4>
-                <p class="demo-note">الخريطة غير متاحة في هذه النسخة التجريبية.</p>
+                <h4 lang="ar" dir="rtl">موقعنا</h4>
+                <p class="demo-note" lang="ar" dir="rtl">الخريطة غير متاحة في هذه النسخة التجريبية.</p>
             </div>
             <div class="footer-subscribe">
-                <h4>اشترك في كل اخبار المكان</h4>
+                <h4 lang="ar" dir="rtl">اشترك في كل اخبار المكان</h4>
                 <form action="https://buttondown.com/api/emails/embed-subscribe/saveur" method="post">
                     <input type="email" name="email" placeholder="ادخل بريدك الإلكتروني" required />
                     <button type="submit">اشترك</button>
@@ -143,9 +146,7 @@
             </div>
         </div>
         <!-- سهم للرجوع إلى أعلى الصفحة -->
-<div id="scroll-to-top">
-    ↑
-</div>
+<button type="button" id="scroll-to-top" aria-label="Back to top">↑</button>
         <div class="footer-bottom">
             <p>&copy; <span id="footer-year">2026</span> Saveur. جميع الحقوق محفوظة.</p>
         </div>
