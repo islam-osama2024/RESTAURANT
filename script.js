@@ -1,26 +1,43 @@
 const menuToggle = document.getElementById('menu-toggle');
 const navList = document.getElementById('nav-list');
 
+function setMenu(open) {
+  if (!menuToggle || !navList) return;
+  navList.classList.toggle('active', open);
+  menuToggle.setAttribute('aria-expanded', String(open));
+  menuToggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+}
+
 if (menuToggle && navList) {
   menuToggle.addEventListener('click', () => {
-    navList.classList.toggle('active');
+    setMenu(!navList.classList.contains('active'));
+  });
+
+  // القائمة كانت بتفضل مفتوحة فوق المحتوى بعد اختيار لينك
+  navList.querySelectorAll('a[href]').forEach((link) => {
+    link.addEventListener('click', () => setMenu(false));
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') setMenu(false);
   });
 }
 
 const scrollToTopButton = document.getElementById("scroll-to-top");
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
 if (scrollToTopButton) {
-  window.onscroll = function() {
-    if (document.body.scrollTop > 300 || document.documentElement.scrollTop > 300) {
-        scrollToTopButton.style.display = "block";
-    } else {
-        scrollToTopButton.style.display = "none";
-    }
+  const toggleScrollButton = () => {
+    const y = window.scrollY || document.documentElement.scrollTop;
+    scrollToTopButton.classList.toggle("visible", y > 300);
   };
 
-  scrollToTopButton.onclick = function() {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
+  window.addEventListener("scroll", toggleScrollButton, { passive: true });
+  toggleScrollButton();
+
+  scrollToTopButton.addEventListener("click", () => {
+    window.scrollTo({ top: 0, behavior: reduceMotion.matches ? "auto" : "smooth" });
+  });
 }
 
 // dynamic footer year
