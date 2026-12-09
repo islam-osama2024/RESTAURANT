@@ -4,7 +4,7 @@ A French restaurant concept site with a hero section, an About section, a menu w
 
 **Live:** https://islam-osama2024.github.io/RESTAURANT/
 
-![Saveur screenshot](https://islam-osama2024.github.io/Portfolio/img/projects/restaurant.jpg)
+![Saveur screenshot](screenshot.png)
 
 ## Features
 
